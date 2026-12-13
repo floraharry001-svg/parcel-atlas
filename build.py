@@ -53,7 +53,7 @@ def dialog(key,title,content):
 def menu():
  return f"""<header><div class="wide nav">{logo()}<nav aria-label="Main"><a href="{ROOT}">Home</a><a href="{ROOT}#platforms">Platforms</a>
  <details class="drop"><summary>Categories {icon('down')}</summary><div class="dropbox"><strong>Categories on Litbuy</strong><div>{cats()}</div></div></details>
- <a href="{ROOT}#reading">Articles</a></nav><button class="find" data-open="finder">{icon('search')}<span>Find a platform</span><kbd>/</kbd></button><button class="menuicon" aria-label="Open navigation" data-open="menu">{icon('menu')}</button></div></header>"""
+ <a href="{ROOT}#reading">Articles</a></nav><button class="find" data-open="finder" aria-label="Find a platform">{icon('search')}<span>Find a platform</span><kbd>/</kbd></button><button class="menuicon" aria-label="Open navigation" data-open="menu">{icon('menu')}</button></div></header>"""
 def ending():
  hits=''.join(f"""<div data-key="{esc((d['name']+' '+d['topic']).lower())}"><a href="{ROOT+path(d)}">{esc(d['name'])}</a><a href="{ROOT+path(d,True)}">{icon('sheet')} Spreadsheet</a></div>""" for d in DATA)
  info=f'<div class="quick"><a href="{ROOT}">Home</a><a href="{ROOT}#platforms">Platforms</a><a href="{ROOT}#reading">Articles</a></div>'
@@ -85,7 +85,7 @@ def directory():
   color=['#ffd12e','#b8a0fc','#ff9764','#7ee1ce','#ff9fc5','#b2e8ff'][i%6]
   cards.append(f"""<div class="card" data-index="{i}" data-key="{esc((d['name']+' '+d['topic']).lower())}" style="--paint:{color}"><div class="cardtop"><span class="letter">{name[:2].upper()}</span><div><h3>{name}</h3><p>{esc(d['topic'])}</p></div></div><div class="pair"><a href="{path(d)}" aria-label="{name} guide">{icon('book')}Guide</a><a href="{path(d,True)}" aria-label="{name} spreadsheet">{icon('sheet')}Spreadsheet</a></div></div>""")
  return f"""<section id="platforms" class="wide platforms"><div class="line"><h2>{icon('grid')}Platforms <span id="count" aria-live="polite">33</span></h2>
- <div class="controls"><label class="query">{icon('search')}<input id="filter" type="search" placeholder="Search platforms or topics" aria-label="Search platforms or topics"></label>
+ <div class="controls"><label class="query">{icon('search')}<input id="filter" type="search" placeholder="Find a platform" aria-label="Search platforms or topics"></label>
  <label class="sort"><select aria-label="Sort platforms" id="order"><option value="default">Featured</option><option value="az">A to Z</option></select>{icon('down')}</label></div></div>
  <div id="cards">{''.join(cards)}</div><div id="empty" hidden>No matching platform. <button id="clear">Clear search</button></div></section>"""
 def home():
@@ -491,6 +491,7 @@ def build():
  assert len(DATA)==33 and len(PAGES)==199
  assert all(len(set(t))==len(PAGES) for t in zip(*PAGES.values()))
  (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f' <url><loc>{BASE+p}</loc></url>\n' for p in PAGES)+'</urlset>\n')
+ (OUT/'sitemap.txt').write_text(''.join(BASE+p+'\n' for p in PAGES))
  (OUT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
  (OUT/VERIFY).write_text('google-site-verification: '+VERIFY)
  (OUT/(INDEX+'.txt')).write_text(INDEX)
