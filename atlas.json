@@ -2448,7 +2448,7 @@
         "parts": [
           [
             "Choose a target from your routine",
-            "Count how many clean pairs you want on the morning after laundry day. A week of daily wear plus one spare comes to eight pairs. If two pairs in your drawer already fit the job, the shopping target falls to six. Write six in a cell away from the table, such as H1. Keeping the target separate lets you rerun the comparison if the laundry schedule changes or a worn pair needs replacing. Keep ankle and winter socks in separate plans if they do different jobs. Six heavy pairs are little help when you need a fresh pair for running shoes."
+            "Count how many clean pairs you want on the morning after laundry day. A week of daily wear plus one spare comes to eight pairs. If two pairs in your drawer already fit the job, the shopping target falls to six. Type 6 in a cell away from the table, such as H1. Keeping the target separate lets you rerun the comparison if the laundry schedule changes or a worn pair needs replacing. Keep ankle and winter socks in separate plans if they do different jobs. Six heavy pairs are little help when you need a fresh pair for running shoes."
           ],
           [
             "Round up to the next pack",
@@ -2564,7 +2564,7 @@
           ],
           [
             "Add an illustrative price step",
-            "Imagine a service that rounds the higher weight up to a whole kilogram and has no extra minimum in this range. The four heights now land in the 6, 7, 7 and 8 kg bands. In a working copy, duplicate the soft fold row three times and change only the heights. Use =ROUNDUP(B2*C2*D2/5000,0) to test this example where volume exceeds scale weight. Replace the rounding rule when you have the actual quote."
+            "Imagine a service that rounds the higher weight up to a whole kilogram and has no extra minimum in this range. The four heights now land in the 6, 7, 7 and 8 kg bands. In a working copy, duplicate the soft fold row three times and change only the heights. Use =ROUNDUP(B3*C3*D3/5000,0) in F3 and fill down to test this example where volume exceeds scale weight. Replace the rounding rule when you have the actual quote."
           ],
           [
             "Work backward from a limit",
@@ -2676,7 +2676,7 @@
           ],
           [
             "Calculate the overlap",
-            "In F2 enter =D2-(C2-E2) for a row with a confirmed center back slit. Olive column returns positive two, meaning the lining extends 2 cm into the opening. Clay midi returns negative two, so the lining ends 2 cm above it. For Ink pleats the slit length is zero. Mark that test as inapplicable and check the overall gap between lining and hem separately. Leave an unknown slit measurement blank until you can confirm it. The simple subtraction assumes straight edges. On a curved inner hem, measure the lining directly behind the slit to keep the two lengths comparable."
+            "In F3 enter =D3-(C3-E3) for Olive column, then fill down to F4. Olive column returns positive two, meaning the lining extends 2 cm into the opening. Clay midi returns negative two, so the lining ends 2 cm above it. For Ink pleats the slit length is zero. Mark that test as inapplicable and check the overall gap between lining and hem separately. Leave an unknown slit measurement blank until you can confirm it. The simple subtraction assumes straight edges. On a curved inner hem, measure the lining directly behind the slit to keep the two lengths comparable."
           ],
           [
             "Turn the flag into a question",
@@ -3178,7 +3178,7 @@
         "parts": [
           [
             "Start with the package",
-            "A folded fleece might weigh 600 g in its mailer. A puffer jacket could weigh only 500 g more yet fill a box four times as deep. While planning a wheebuy parcel, look for the outer dimensions of the package that would actually travel. A seller’s garment length tells you how a jacket fits. Even a precise shoulder measurement says little about how much space that jacket takes on a shelf once folded. A quick sketch of the carton, with each side clearly labeled, helps keep garment and box dimensions separate."
+            "A folded fleece might weigh 600 g in its mailer. A puffer jacket could weigh only 500 g more yet fill a box more than three times as deep. While planning a wheebuy parcel, look for the outer dimensions of the package that would actually travel. A seller’s garment length tells you how a jacket fits. Even a precise shoulder measurement says little about how much space that jacket takes on a shelf once folded. A quick sketch of the carton, with each side clearly labeled, helps keep garment and box dimensions separate."
           ],
           [
             "Find the billing rule",
