@@ -1,0 +1,39 @@
+name: Publish Parcel Atlas
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: "Notify Bing about the complete set of published URLs"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: parcel-atlas-pages
+  cancel-in-progress: false
+jobs:
+  pages:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Generate static HTML and check unique metadata
+        run: python3 build.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Publish Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Notify Bing on first publication or manual request
+        if: (github.event_name == 'push' && contains(github.event.head_commit.message, 'Create pages.yml')) || inputs.notify
+        run: python3 build.py --notify-bing
